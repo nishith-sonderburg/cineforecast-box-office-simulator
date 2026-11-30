@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict");
+require("./docs/model-data.js");
+const engine=require("./docs/engine.js"),b=globalThis.CINE_MODEL;
+const i={...b.fixture.input,marketing:45,share:.5},r=engine.simulate(b,i);
+assert.ok(Math.abs(r.gross-b.fixture.prediction)<1e-8,"Python/browser prediction parity");
+assert.equal(r.cost,145);
+assert.equal(r.breakEven,290);
+assert.ok(Math.abs(r.profit-(r.gross*.5-145))<1e-10);
+assert.ok(r.low<=r.high);
+assert.equal(engine.simulate(b,{...i,marketing:90}).gross,r.gross);
+assert.throws(()=>engine.simulate(b,{...i,budget:-1}),RangeError);
+assert.throws(()=>engine.simulate(b,{...i,share:0}),RangeError);
+assert.throws(()=>engine.simulate(b,{...i,month:13}),RangeError);
+assert.throws(()=>engine.simulate(b,{...i,genre:"Unknown"}),RangeError);
+console.log("10 browser-engine assertions passed.");
