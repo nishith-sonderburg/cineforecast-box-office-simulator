@@ -43,6 +43,10 @@ The selected model stays fitted on the training set. The scenario band uses the 
 
 The financial model uses: cost = production + marketing; balance = gross × effective share − cost; break-even gross = cost / share; ROI = balance / cost. Marketing and share are separate financial assumptions, not learned gross predictors. The balance excludes distribution fees, taxes, financing and ancillary/streaming revenue.
 
+## Optional live-source import (Wikidata)
+
+Run `python refresh_data.py` with an internet connection. No API key is required. This requests historical film budget and box-office statements in explicit US dollars, records the entity and statement IDs, available reference URLs and retrieval time, and rejects conflicting amounts. It writes `data/wikidata_movies.csv` and `data/wikidata_provenance.json` without replacing the existing data. The importer has offline normalization tests; live endpoint execution has not yet been verified. The current dashboard still uses the original educational sample until a retrieved dataset is reviewed and incorporated. Wikidata is community-maintained; a live retrieval is not a guarantee of accurate figures or live ticket sales.
+
 ## Data provenance and limitations
 
 `data/movies.csv` contains a hand-assembled, selective sample of real film titles with **rounded, approximate and independently unverified** budget and gross figures, genre labels, months and IP flags. It is not a downloaded or audited third-party dataset. Individual figures can be independently checked against public industry reporting at [The Numbers](https://www.the-numbers.com/) or [Box Office Mojo](https://www.boxofficemojo.com/), neither of which was accessed to construct this project. No claim is made that the CSV reproduces either source.
