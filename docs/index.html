@@ -15,6 +15,8 @@
 <div class="workspace">
 <section class="panel controls"><div class="sectionhead"><div><p class="eyebrow">YOUR FILM</p><h2>Greenlight assumptions</h2></div><button class="ghost" id="reset" type="button">Reset</button></div>
 <form id="filmForm">
+<label for="modelChoice">Forecast model</label><select id="modelChoice"><option value="winner">Validation winner (recommended)</option><option value="ridge">Ridge regression (exploratory)</option></select>
+<small id="modelHelp">The recommended model was selected using validation MAE.</small>
 <label for="preset">Start from a scenario</label><select id="preset"><option value="custom">Custom film</option><option value="tentpole">Summer franchise tentpole</option><option value="horror">Low-budget horror</option><option value="drama">Awards-season drama</option></select>
 <div><label for="budget">Production budget <output id="budgetValue">$100M</output></label><input id="budget" type="range" min="1" max="400" step="1" value="100"><div class="ends"><span>$1M</span><span>$400M</span></div></div>
 <div><label for="marketing">Marketing spend <output id="marketingValue">$45M</output></label><input id="marketing" type="range" min="0" max="250" step="1" value="45"><div class="ends"><span>$0M</span><span>$250M</span></div></div>

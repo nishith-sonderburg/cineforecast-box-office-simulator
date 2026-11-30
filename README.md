@@ -22,6 +22,7 @@ Python 3.10+ and NumPy are required for training. Node.js 18+ is optional for in
 - Enter production budget, genre, release month/year and existing IP status; the model estimates worldwide gross.
 - Adjust marketing cost and assumed distributor share; the financial simulator calculates balance, ROI and break-even.
 - Explore a residual-based scenario band, model evaluation metrics, and searchable held-out film predictions.
+- Switch between the validation-winning model and the best validation-ranked ridge model. The winner in the included dataset is the budget-only baseline; it ignores genre, release timing and IP, while exploratory ridge uses those inputs.
 - Inspect extrapolation warnings and data/model limitations.
 
 ## Methodology

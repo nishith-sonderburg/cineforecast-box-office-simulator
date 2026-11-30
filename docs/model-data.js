@@ -232,5 +232,191 @@ globalThis.CINE_MODEL = {
       "franchise": 1
     },
     "prediction": 473.3333333333333
+  },
+  "ridge": {
+    "model": {
+      "kind": "ridge",
+      "alpha": 100,
+      "mean": [
+        4.661732587428403,
+        0.8559999999999999,
+        0.18165807537309522,
+        -0.27368372588838435,
+        0.38666666666666666,
+        0.29333333333333333,
+        0.21333333333333335,
+        0.08,
+        0.09333333333333334,
+        0.08,
+        0.02666666666666667,
+        0.21333333333333335
+      ],
+      "scale": [
+        0.7309842659442249,
+        0.5110094584904145,
+        0.6610600151663558,
+        0.6746089372250056,
+        0.48698619647332475,
+        0.45528989543903675,
+        0.40966110655299226,
+        0.2712931993250109,
+        0.29089898972361916,
+        0.271293199325011,
+        0.16110727964792765,
+        0.40966110655299237
+      ],
+      "weights": [
+        0.0848145325006544,
+        0.018025325119196044,
+        0.015826203352016895,
+        0.03926070688596169,
+        0.06474381729749014,
+        -0.01419734716946001,
+        0.06412426912985081,
+        -0.07748696277417867,
+        -0.03378557667977304,
+        0.02017536742334308,
+        -0.014591265448598005,
+        0.019337654467333938
+      ],
+      "intercept": 6.149408369846741
+    },
+    "name": "Ridge (alpha=100)",
+    "interval": {
+      "low": -1.6614018968529698,
+      "high": 1.1074569852543623,
+      "coverage": 0.7894736842105263
+    },
+    "metrics": {
+      "mae": 517.5112280112949,
+      "rmse": 668.611305528272,
+      "r2": -0.004503177629674893
+    },
+    "holdout": [
+      {
+        "title": "Dune",
+        "year": 2021,
+        "actual": 408.0,
+        "predicted": 575.9490642265915
+      },
+      {
+        "title": "No Time to Die",
+        "year": 2021,
+        "actual": 774.0,
+        "predicted": 558.6660892617955
+      },
+      {
+        "title": "The Last Duel",
+        "year": 2021,
+        "actual": 31.0,
+        "predicted": 403.9686319303025
+      },
+      {
+        "title": "Encanto",
+        "year": 2021,
+        "actual": 257.0,
+        "predicted": 560.0166929936753
+      },
+      {
+        "title": "Spider-Man No Way Home",
+        "year": 2021,
+        "actual": 1922.0,
+        "predicted": 579.5268255653158
+      },
+      {
+        "title": "Everything Everywhere All at Once",
+        "year": 2022,
+        "actual": 143.0,
+        "predicted": 439.1005089853649
+      },
+      {
+        "title": "The Batman",
+        "year": 2022,
+        "actual": 772.0,
+        "predicted": 582.979672425577
+      },
+      {
+        "title": "Top Gun Maverick",
+        "year": 2022,
+        "actual": 1496.0,
+        "predicted": 544.6143809699175
+      },
+      {
+        "title": "Lightyear",
+        "year": 2022,
+        "actual": 226.0,
+        "predicted": 649.873797606326
+      },
+      {
+        "title": "Smile",
+        "year": 2022,
+        "actual": 217.0,
+        "predicted": 331.58651317553165
+      },
+      {
+        "title": "Avatar The Way of Water",
+        "year": 2022,
+        "actual": 2320.0,
+        "predicted": 671.1851923317691
+      },
+      {
+        "title": "Dungeons and Dragons Honor Among Thieves",
+        "year": 2023,
+        "actual": 208.0,
+        "predicted": 634.7186527231087
+      },
+      {
+        "title": "The Super Mario Bros Movie",
+        "year": 2023,
+        "actual": 1362.0,
+        "predicted": 640.8570642166997
+      },
+      {
+        "title": "The Flash",
+        "year": 2023,
+        "actual": 271.0,
+        "predicted": 546.3761210297092
+      },
+      {
+        "title": "Barbie",
+        "year": 2023,
+        "actual": 1446.0,
+        "predicted": 395.56150221434785
+      },
+      {
+        "title": "Oppenheimer",
+        "year": 2023,
+        "actual": 976.0,
+        "predicted": 393.1010393189739
+      },
+      {
+        "title": "Five Nights at Freddy's",
+        "year": 2023,
+        "actual": 297.0,
+        "predicted": 397.27891873971834
+      },
+      {
+        "title": "Killers of the Flower Moon",
+        "year": 2023,
+        "actual": 157.0,
+        "predicted": 440.7362384387173
+      },
+      {
+        "title": "The Marvels",
+        "year": 2023,
+        "actual": 206.0,
+        "predicted": 572.5999586699543
+      }
+    ],
+    "fixture": {
+      "input": {
+        "budget": 100,
+        "year": 2023,
+        "month": 7,
+        "genre": "Action",
+        "franchise": 1
+      },
+      "prediction": 489.05328623289574
+    }
   }
 };

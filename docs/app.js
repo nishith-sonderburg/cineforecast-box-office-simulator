@@ -1,6 +1,7 @@
 /* UI rendering, event handling and charts. */
 "use strict";
-const b=globalThis.CINE_MODEL, engine=globalThis.CineEngine;
+const rootBundle=globalThis.CINE_MODEL, engine=globalThis.CineEngine;
+let b=rootBundle;
 const $=id=>document.getElementById(id);
 const money=v=>(v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-US",{maximumFractionDigits:1})+"M";
 const pct=v=>v.toLocaleString("en-US",{maximumFractionDigits:1})+"%";
@@ -40,6 +41,7 @@ function render(){
     text("status",r.downside>=0?"ABOVE COST IN BAND":r.upside<0?"BELOW COST IN BAND":"MIXED EXPOSURE");
     $("status").className="pill "+(r.downside>=0?"good":r.upside<0?"bad":"");drawRange(r);
     const warnings=[];
+    if(b.model.kind==="baseline")warnings.push("Budget-only baseline: genre, timing and IP do not affect gross.");
     if(i.budget<b.range.budgetMin||i.budget>b.range.budgetMax)warnings.push("Budget outside training range.");
     if(i.year>b.range.yearMax)warnings.push("Year after training period: temporal extrapolation.");
     text("warning",warnings.join(" ")||"Inputs inside observed budget and year ranges.");
@@ -80,6 +82,12 @@ function evidence(){
   $("scatter").replaceChildren(svg);ledger();
 }
 b.genres.forEach(g=>$("genre").append(option(g,g)));months.forEach((name,i)=>$("month").append(option(i+1,name)));
+$("modelChoice").addEventListener("change",e=>{
+  b=e.target.value==="ridge"?{...rootBundle,...rootBundle.ridge}:rootBundle;
+  text("modelHelp",b.model.kind==="baseline"?"Budget-only baseline won validation. Choose ridge to explore genre, timing and IP.":"Ridge includes budget, genre, timing and IP; exploratory if not the validation winner.");
+  render();evidence();
+});
+text("modelHelp",b.model.kind==="baseline"?"Budget-only baseline won validation. Choose ridge to explore genre, timing and IP.":"Ridge includes budget, genre, timing and IP.");
 $("preset").addEventListener("change",e=>setPreset(e.target.value));
 $("filmForm").addEventListener("submit",e=>{e.preventDefault();render();});
 ["budget","marketing","genre","month","year","franchise","share"].forEach(id=>$(id).addEventListener("input",()=>{$("preset").value="custom";render();}));
