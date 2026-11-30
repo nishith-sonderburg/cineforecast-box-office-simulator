@@ -2,6 +2,10 @@
 
 A pre-release movie earnings simulator. Explore worldwide theatrical gross, downside exposure and break-even with an interactive dashboard and reproducible Python model.
 
+**[Launch the live simulator](https://nishith-sonderburg.github.io/cineforecast-box-office-simulator/)**
+
+![CineForecast dashboard screenshot](docs/dashboard.png)
+
 ## Run the simulator
 
 Open `docs/index.html` in a modern browser. No installation, API key, or network connection is needed. The browser uses the committed, generated model artifact.
