@@ -23,6 +23,11 @@ class Tests(unittest.TestCase):
     def test_reproducible(self):
         self.assertEqual(self.bundle,train.build(self.rows))
 
+    def test_source_provenance(self):
+        self.assertTrue(all(r["source_id"].startswith("Q") and
+                            r["source_url"].startswith("https://www.wikidata.org/wiki/Q") for r in self.rows))
+        self.assertEqual(len({r["source_id"] for r in self.rows}),len(self.rows))
+
     def test_coverage(self):
         self.assertTrue(0<=self.bundle["interval"]["coverage"]<=1)
 

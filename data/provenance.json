@@ -1,0 +1,20 @@
+{
+  "source": "https://query.wikidata.org/sparql",
+  "query": "\nSELECT DISTINCT ?film ?title ?released ?budget ?gross ?genreLabel ?budgetStatement ?grossStatement ?ip WHERE {\n  ?grossStatement pq:P3005 wd:Q13780930; a wikibase:BestRank; psv:P2142 ?grossNode.\n  ?film p:P2142 ?grossStatement; p:P2130 ?budgetStatement; wdt:P31 wd:Q11424; wdt:P577 ?released; wdt:P136 ?genre.\n  ?budgetStatement a wikibase:BestRank; psv:P2130 ?budgetNode.\n  ?budgetNode wikibase:quantityAmount ?budget; wikibase:quantityUnit wd:Q4917.\n  ?grossNode wikibase:quantityAmount ?gross; wikibase:quantityUnit wd:Q4917.\n  FILTER(?released >= \"2000-01-01T00:00:00Z\"^^xsd:dateTime && ?released < \"2024-01-01T00:00:00Z\"^^xsd:dateTime && ?budget > 0 && ?gross > 0)\n  ?film rdfs:label ?title. FILTER(LANG(?title)=\"en\")\n  ?genre rdfs:label ?genreLabel. FILTER(LANG(?genreLabel)=\"en\")\n  BIND(EXISTS { ?film (wdt:P179|wdt:P155|wdt:P144) ?related } AS ?ip)\n}\n",
+  "retrieved_utc": "2026-11-30T14:45:06.636156+00:00",
+  "rows": 464,
+  "split": [
+    356,
+    59,
+    49
+  ],
+  "license": "CC0",
+  "limitations": [
+    "World scope explicit via P3005 Q13780930",
+    "Community-maintained, not audited",
+    "USD only",
+    "Conflicting amounts excluded",
+    "Earliest available release date; date precision not screened in this query",
+    "IP is a recorded relation proxy"
+  ]
+}

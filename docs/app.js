@@ -54,13 +54,15 @@ function render(){
 function ledger(){
   const q=$("search").value.trim().toLowerCase();
   const rows=b.holdout.filter(f=>f.title.toLowerCase().includes(q)).map(f=>{
-    const tr=el("tr");tr.append(el("td",f.title+" ("+f.year+")"),el("td",money(f.actual)),el("td",money(f.predicted)),el("td",money(Math.abs(f.predicted-f.actual))));return tr;
+    const tr=el("tr"), cell=el("td"), link=el("a",f.title+" ("+f.year+")");
+    link.href=f.source_url;link.target="_blank";link.rel="noopener noreferrer";cell.append(link);
+    tr.append(cell,el("td",money(f.actual)),el("td",money(f.predicted)),el("td",money(Math.abs(f.predicted-f.actual))));return tr;
   });
   if(!rows.length){const tr=el("tr"),td=el("td","No matching films.");td.colSpan=4;tr.append(td);rows.push(tr);}
   $("filmRows").replaceChildren(...rows);
 }
 function evidence(){
-  text("sampleCount",b.counts.all+" films");text("modelLabel",b.name.toUpperCase());
+  text("sampleCount",b.counts.all+" films");text("sourceDate","Wikidata · "+b.provenance.retrieved_utc.slice(0,10));text("modelLabel",b.name.toUpperCase());
   const m=b.metrics;
   $("metrics").replaceChildren(...[["HOLDOUT MAE",money(m.mae),"Mean absolute error"],["HOLDOUT RMSE",money(m.rmse),"Penalizes large misses"],["HOLDOUT R²",m.r2.toFixed(3),"Can be negative"],["BAND COVERAGE",pct(b.interval.coverage*100),"Observed holdout coverage"]].map(([name,value,detail])=>{
     const c=el("article",undefined,"panel metric");c.append(el("p",name),el("strong",value),el("small",detail));return c;
@@ -83,11 +85,11 @@ function evidence(){
 }
 b.genres.forEach(g=>$("genre").append(option(g,g)));months.forEach((name,i)=>$("month").append(option(i+1,name)));
 $("modelChoice").addEventListener("change",e=>{
-  b=e.target.value==="ridge"?{...rootBundle,...rootBundle.ridge}:rootBundle;
-  text("modelHelp",b.model.kind==="baseline"?"Budget-only baseline won validation. Choose ridge to explore genre, timing and IP.":"Ridge includes budget, genre, timing and IP; exploratory if not the validation winner.");
+  b=e.target.value==="winner"?rootBundle:{...rootBundle,...rootBundle[e.target.value]};
+  text("modelHelp",b.model.kind==="baseline"?"Budget-only model. Choose ridge to explore genre, timing and IP.":"Ridge includes budget, genre, timing and IP; exploratory if not the validation winner.");
   render();evidence();
 });
-text("modelHelp",b.model.kind==="baseline"?"Budget-only baseline won validation. Choose ridge to explore genre, timing and IP.":"Ridge includes budget, genre, timing and IP.");
+text("modelHelp",b.model.kind==="baseline"?"Budget-only model. Choose ridge to explore genre, timing and IP.":"Ridge includes budget, genre, timing and IP.");
 $("preset").addEventListener("change",e=>setPreset(e.target.value));
 $("filmForm").addEventListener("submit",e=>{e.preventDefault();render();});
 ["budget","marketing","genre","month","year","franchise","share"].forEach(id=>$(id).addEventListener("input",()=>{$("preset").value="custom";render();}));

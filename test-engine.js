@@ -16,4 +16,7 @@ const ridge={...b,...b.ridge};
 assert.ok(Math.abs(engine.predict(ridge,i)-ridge.fixture.prediction)<1e-8,"Ridge Python/browser parity");
 assert.ok(Number.isFinite(engine.predict(ridge,{...i,genre:"Horror"})));
 assert.ok(engine.predict(ridge,{...i,genre:"Horror"})!==engine.predict(ridge,i),"Ridge genre sensitivity");
-console.log("13 browser-engine assertions passed.");
+const baseline={...b,...b.baseline};
+assert.ok(Math.abs(engine.predict(baseline,i)-baseline.fixture.prediction)<1e-8,"Baseline Python/browser parity");
+assert.equal(engine.predict(baseline,i),engine.predict(baseline,{...i,genre:"Horror"}));
+console.log("15 browser-engine assertions passed.");

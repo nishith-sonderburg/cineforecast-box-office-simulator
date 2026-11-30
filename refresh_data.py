@@ -34,11 +34,11 @@ def query(start, end):
     return """
 SELECT DISTINCT ?film ?title ?released ?budget ?gross ?genreLabel ?budgetStatement ?grossStatement ?ip ?budgetReference ?grossReference WHERE {
   ?film wdt:P31 wd:Q11424;
-        p:P2769 ?budgetStatement;
+        p:P2130 ?budgetStatement;
         p:P2142 ?grossStatement;
         p:P577 ?dateStatement;
         wdt:P136 ?genre.
-  ?budgetStatement a wikibase:BestRank; psv:P2769 ?budgetNode.
+  ?budgetStatement a wikibase:BestRank; psv:P2130 ?budgetNode.
   ?grossStatement a wikibase:BestRank; psv:P2142 ?grossNode.
   ?budgetNode wikibase:quantityAmount ?budget; wikibase:quantityUnit wd:Q4917.
   ?grossNode wikibase:quantityAmount ?gross; wikibase:quantityUnit wd:Q4917.
